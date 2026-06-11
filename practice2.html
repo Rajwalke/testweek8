@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<!-- // for running frontend and backend on same port then we use this type -->
+
+<body>
+    <div>
+        <input id="firstNum">
+        <input id="secondNum">
+        <div>
+            <button onclick="check()">add</button>
+            <button>sub</button>
+            <button>div</button>
+        </div>
+        <p id="ans"></p>
+    </div>
+
+</body>
+<script>
+    async function check() {
+        let a = document.getElementById('firstNum').value;
+        let ans = document.getElementById('ans');
+        let b = document.getElementById('secondNum').value;
+        let api = await fetch('http://localhost:4002/sum2/' + a + '/' + b);
+        let res = await api.json();
+
+        ans.innerHTML = `Answer is ${res.sum}`;
+    }
+
+
+</script>
+
+</html>

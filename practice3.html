@@ -1,0 +1,43 @@
+<!-- if use to pass the data from body then this way  -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <input id="firstNum">
+        <input id="secondNum">
+        <button onclick="check()">sum</button>
+        <p id="ans"></p>
+    </div>
+</body>
+<script>
+    async function check() {
+        let a = document.getElementById('firstNum').value;
+        let b = document.getElementById('secondNum').value;
+        let ans = document.getElementById('ans');
+
+        const api = await fetch('http://localhost:4002/sum', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                a: a,
+                b: b,
+            })
+        })
+        let res = await api.json();
+        console.log("Im here")
+
+        ans.innerHTML = `ANSWER IS ${res.ans}`;
+    }
+
+</script>
+
+</html>

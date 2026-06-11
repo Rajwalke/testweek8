@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>check request </title>
+</head>
+
+<body>
+    <div>
+        <h1>TOTAL REQUEST</h1>
+        <p id="ans"></p>
+        <div>
+            <input id="first">
+            <input id="second">
+            <p id="ansmul"></p>
+            <button onclick="multiple()" id="mul">Multiple</button>
+        </div>
+    </div>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+    // const axios = require("axios");
+    let div = document.getElementById('ans');
+    let ansmul = document.getElementById('ansmul');
+    async function check() {
+        const api = await fetch('http://localhost:4000/check');
+        const res = await api.json();
+        console.log("res", res.ans)
+        div.innerHTML = res.ans;
+    }
+    check();
+
+    async function multiple() {
+        const a = document.getElementById('first').value;
+        const b = document.getElementById('second').value;
+        console.log("HELLO")
+        const api = await axios("http://localhost:4000/sum2/", {
+            method: "POST",
+            headers: {
+                test: "test"
+            },
+            data: {
+                a: a,
+                b: b
+            }
+        });
+        ansmul.innerHTML = `${api.data.ans}`;
+
+    }
+</script>
+
+</html>

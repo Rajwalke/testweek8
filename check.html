@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <input id="first" placeholder="digit1">
+        <input id="second" placeholder="digit2">
+        <p id="answer"></p>
+        <button onclick="check3()">Sum</button>
+        <button onclick="check()">check</button>
+        <button onclick="check2()">sub</button>
+    </div>
+</body>
+<script>
+    async function check() {
+        let a = document.getElementById('first').value;
+        let b = document.getElementById('second').value;
+
+        // document.getElementById('answer').innerHTML = parseInt(a) + parseInt(b);
+        const api = await fetch("http://localhost:4000/mul/" + a + "/" + b);
+        const res = await api.json();
+        console.log("answer is", res);
+        document.getElementById('answer').innerHTML = res.ans;
+
+
+    }
+
+
+    // use fecth for backend 
+    async function check2() {
+        let first = document.getElementById('first').value;
+        let second = document.getElementById('second').value;
+
+        const api = await fetch('http://localhost:4000/sub/' + a + '/' + b);
+        const res = await api.json();
+
+        document.getElementById('answer').innerHTML = res.ans;
+
+
+    }
+
+    async function check3() {
+        let first = document.getElementById('first').value;
+        let second = document.getElementById('second').value;
+
+        let api = await fetch('http://localhost:4000/sum/', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                a: first,
+                b: second
+            })
+        })
+        let res = await api.json();
+        console.log("Im here")
+        document.getElementById('answer').innerHTML = res.ans;
+
+    }
+</script>
+
+</html>
